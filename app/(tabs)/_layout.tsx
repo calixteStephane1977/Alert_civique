@@ -23,24 +23,41 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
         }}
       />
-  <Tabs.Screen
+      
+      <Tabs.Screen
         name="LiveStream"
         options={{
           title: 'Live Stream',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="video.fill" color={color} />,
         }}
       />
-
-{/* 
+      
+      {/* Pour les photos */}
       <Tabs.Screen
-        name="explore"
+        name="Photo"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Photos',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="photo" color={color} />,
         }}
-      /> */}
+      />
+      
+      {/* Pour les messages */}
+      <Tabs.Screen
+        name="Messages"
+        options={{
+          title: 'Messages',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="message" color={color} />,
+        }}
+      />
+      
+      {/* Pour les options - version compatible */}
+      <Tabs.Screen
+        name="Option"
+        options={{
+          title: 'Options',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="ellipsis.circle" color={color} />,
+        }}
+      />
     </Tabs>
-
-
   );
 }

@@ -1,12 +1,36 @@
-import React, { useState } from 'react';
-import { useGeolocalisation } from '@/components/GeolocalisationContext';
 import LiveStream from '@/app/(tabs)/LiveStream';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useGeolocalisation } from '@/components/GeolocalisationContext';
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function AlertButton() {
   const { requestLocation, location, error, loading } = useGeolocalisation();
   const [showCamera, setShowCamera] = useState(false);
-  
+  const blinkAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    const blink = Animated.loop(
+      Animated.sequence([
+        Animated.timing(blinkAnim, {
+          toValue: 1,
+          duration: 1000,
+          useNativeDriver: false,
+        }),
+        Animated.timing(blinkAnim, {
+          toValue: 0,
+          duration: 1000,
+          useNativeDriver: false,
+        }),
+      ])
+    );
+    blink.start();
+  }, [blinkAnim]);
+
+  const backgroundColor = blinkAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['#FF3B30', '#000000'], // Red to lighter red
+  });
+
   const handlePress = () => {
     try {
       // Active la caméra
@@ -26,39 +50,32 @@ export default function AlertButton() {
   // Sinon, on affiche le bouton d'alerte
   return (
     <View style={styles.container}>
-      <TouchableOpacity style={styles.button} onPress={handlePress}>
-        <Text style={styles.buttonText}>Alert</Text>  
-      </TouchableOpacity>
+      <Animated.View style={[styles.button, { backgroundColor }]}>
+        <TouchableOpacity onPress={handlePress}>
+          <Text style={styles.buttonText}>Alert</Text>
+        </TouchableOpacity>
+      </Animated.View>
       {loading && <Text>Chargement de la localisation...</Text>}
       {error && <Text style={styles.errorText}>Erreur: {error}</Text>}
-      {/* {location && (
-        <View style={styles.locationContainer}>
-          <Text style={styles.locationText}>  
-            secours: 112{'\n'}  
-            ville: {location.address?.city || 'Ville non disponible'}{'\n'}
-            codePostale: {location.address?.postalCode || 'Code postal non disponible'}{'\n'}
-            N.rue: {location.address?.streetNumber || 'Numéro de rue non disponible'}{'\n'}
-            adresse: {location.address?.street || 'Rue non disponible'}{'\n'}
-            Région: {location.address?.region || 'Région non disponible'}{'\n'}
-            adresseComplète: {location.address ? `${location.address.street}, ${location.address.city}` : 'Adresse non disponible'}
-          </Text>
-        </View>
-      )} */}
+
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: 'black',
+    position: 'absolute',
+    top: '40%',
+    left: '10%',
+    transform: [{ translateX: -50}, { translateY: -90 }],
+    backgroundColor: 'transparent',
     justifyContent: 'center',
     alignItems: 'center',
   },
   button: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#FF3B30', // Rouge pour alerte
+    backgroundColor: '#FF3B30', 
     height: 150,
     width: 150,
     borderRadius: 100,

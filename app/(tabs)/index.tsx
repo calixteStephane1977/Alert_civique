@@ -3,7 +3,8 @@ import { StyleSheet, View } from 'react-native';
 import React from 'react';
 import MapScreen from '../../components/MapScreen';
 import AlertButton from '@/components/alertButton/AlertButton';
-import LiveStream from '@/app/(tabs)/LiveStream';
+import PhotoButton from '@/components/alertButton/photoButton';
+
 
 
 export default function HomeScreen() {
@@ -11,7 +12,7 @@ export default function HomeScreen() {
     <View style={styles.container}>
       <MapScreen />
       <AlertButton />
-      {/* <LiveStream/> */}
+     <PhotoButton/>
     </View>
   );
 }

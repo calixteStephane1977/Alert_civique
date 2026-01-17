@@ -1,14 +1,17 @@
 // HomeScreen.js (simplifié)
 import { StyleSheet, View } from 'react-native';
 import React from 'react';
-import MapScreen from './MapScreen';
+import MapScreen from '../../components/MapScreen';
 import AlertButton from '@/components/alertButton/AlertButton';
+import LiveStream from '@/app/(tabs)/LiveStream';
+
 
 export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <MapScreen />
       <AlertButton />
+      {/* <LiveStream/> */}
     </View>
   );
 }
